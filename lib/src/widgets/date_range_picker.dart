@@ -1,8 +1,12 @@
 part of '../../modern_form_date_range.dart';
 
 class DateRangePicker extends StatelessWidget {
-  final String label;
-  final String labelType;
+  /// Quando nulo, cai em [ModernFormDateRangeTexts.dateRangeFieldLabel].
+  final String? label;
+
+  /// Quando nulo, cai em [ModernFormDateRangeTexts.typeFieldLabel].
+  final String? labelType;
+
   final DateRange? value;
   final void Function(DateRange) onSelected;
   final bool enabled;
@@ -14,11 +18,14 @@ class DateRangePicker extends StatelessWidget {
   final String Function(DateRangeType)? customDateRangeTypeToElegant;
   final String Function(DateRangeType)? customDurationToElegantSingular;
   final String Function(DateRangeType)? customDurationToElegantPlural;
+  final String? customSaveText;
+  final String? customHelpText;
+  final Locale? customLocale;
 
   const DateRangePicker({
     super.key,
-    this.label = "Intervalo de datas",
-    this.labelType = "Tipo de intervalo",
+    this.label,
+    this.labelType,
     this.value,
     required this.onSelected,
     this.enabled = true,
@@ -27,6 +34,9 @@ class DateRangePicker extends StatelessWidget {
     this.customDateRangeTypeToElegant,
     this.customDurationToElegantSingular,
     this.customDurationToElegantPlural,
+    this.customSaveText,
+    this.customHelpText,
+    this.customLocale,
   });
 
   @override
@@ -37,10 +47,9 @@ class DateRangePicker extends StatelessWidget {
     return Column(
       children: [
         ModernFormTextPicker<DateRangeType>(
-          label: labelType,
+          label: labelType ?? ModernFormDateRangeTexts.typeFieldLabel,
           forceMenu: true,
-          value:
-              value?.type != null ? dateRangeTypeToElegant(value!.type!) : null,
+          value: valueTypeToElegant,
           enabled: enabled,
           list: (customTypeValues ?? DateRangeType.values)
               .map((e) => ModernFormBottomSheetModel<DateRangeType>(
@@ -79,9 +88,11 @@ class DateRangePicker extends StatelessWidget {
             initialDateRange: initialDateRange,
             firstDate: DateTime(2000, 01, 01, 00, 00),
             lastDate: DateTime.now().add(const Duration(days: 1825)),
-            saveText: "Selecionar",
-            helpText: "Selecionar intervalo",
-            locale: const Locale('pt', "BR"),
+            saveText:
+                customSaveText ?? ModernFormDateRangeTexts.calendarSaveButton,
+            helpText:
+                customHelpText ?? ModernFormDateRangeTexts.calendarHelpText,
+            locale: customLocale ?? const Locale('pt', "BR"),
           );
   }
 
@@ -89,7 +100,7 @@ class DateRangePicker extends StatelessWidget {
     DateTimeRange? dateTimeRange = value?.value;
 
     return ModernFormFakeTextField(
-      label: label,
+      label: label ?? ModernFormDateRangeTexts.dateRangeFieldLabel,
       initialValue: dateTimeRange?.toElegantString,
       enabled: enabled,
       sufixIconEnabled: false,
@@ -102,6 +113,9 @@ class DateRangePicker extends StatelessWidget {
       },
     );
   }
+
+  String? get valueTypeToElegant =>
+      value?.type != null ? dateRangeTypeToElegant(value!.type!) : null;
 
   String dateRangeTypeToElegant(DateRangeType value) {
     if (customDateRangeTypeToElegant != null) {
@@ -140,7 +154,7 @@ class DateRangePicker extends StatelessWidget {
     }
 
     return ModernFormFakeTextField(
-      label: value?.type?.toElegantString,
+      label: valueTypeToElegant,
       initialValue: initialValue,
       sufixIconEnabled: false,
       onTap: () async {

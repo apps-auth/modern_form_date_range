@@ -1,3 +1,5 @@
+## 3.1.0 ModernFormDateRangeTexts: ponto único dos textos fixos do seletor (defaults inalterados; label e labelType agora opcionais)
+## 3.0.1 rótulo do campo de duração passa por customDateRangeTypeToElegant (default inalterado)
 ## 1.0.5 fix
 ## 1.0.4 fix
 ## 1.0.3 fix
