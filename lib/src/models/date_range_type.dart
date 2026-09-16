@@ -30,16 +30,19 @@ extension DateRangeTypeExtension on DateRangeType? {
     }
   }
 
+  /// Nome do tipo na lista de tipos. O texto vem de
+  /// [ModernFormDateRangeTexts]; dentro do widget, quem tem a última palavra
+  /// continua sendo [DateRangePicker.customDateRangeTypeToElegant].
   String get toElegantString {
     switch (this) {
       case DateRangeType.dateTimeRange:
-        return "Intervalo de datas";
+        return ModernFormDateRangeTexts.typeDateTimeRangeLabel;
       case DateRangeType.days:
-        return "Dias";
+        return ModernFormDateRangeTexts.typeDaysLabel;
       case DateRangeType.weeks:
-        return "Semanas";
+        return ModernFormDateRangeTexts.typeWeeksLabel;
       case DateRangeType.months:
-        return "Meses";
+        return ModernFormDateRangeTexts.typeMonthsLabel;
       default:
         return "";
     }
@@ -60,27 +63,33 @@ extension DateRangeTypeExtension on DateRangeType? {
     }
   }
 
+  /// Unidade da duração no SINGULAR ("1 dia"). O texto vem de
+  /// [ModernFormDateRangeTexts]; dentro do widget, quem tem a última palavra
+  /// continua sendo [DateRangePicker.customDurationToElegantSingular].
   String get toElegantSingular {
     switch (this) {
       case DateRangeType.days:
-        return "dia";
+        return ModernFormDateRangeTexts.daysUnitSingular;
       case DateRangeType.weeks:
-        return "semana";
+        return ModernFormDateRangeTexts.weeksUnitSingular;
       case DateRangeType.months:
-        return "mês";
+        return ModernFormDateRangeTexts.monthsUnitSingular;
       default:
         return "";
     }
   }
 
+  /// Unidade da duração no PLURAL ("30 dias"). O texto vem de
+  /// [ModernFormDateRangeTexts]; dentro do widget, quem tem a última palavra
+  /// continua sendo [DateRangePicker.customDurationToElegantPlural].
   String get toElegantPlural {
     switch (this) {
       case DateRangeType.days:
-        return "dias";
+        return ModernFormDateRangeTexts.daysUnitPlural;
       case DateRangeType.weeks:
-        return "semanas";
+        return ModernFormDateRangeTexts.weeksUnitPlural;
       case DateRangeType.months:
-        return "meses";
+        return ModernFormDateRangeTexts.monthsUnitPlural;
       default:
         return "";
     }

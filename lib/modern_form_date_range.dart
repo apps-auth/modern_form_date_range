@@ -12,6 +12,7 @@ import 'package:modern_form/modern_form_core.dart'
         showModernFormInputText;
 import 'package:extended_masked_text/extended_masked_text.dart';
 
+part 'src/utils/modern-form-date-range-texts.dart';
 part 'src/models/date_range.dart';
 part 'src/models/date_range_type.dart';
 part 'src/widgets/date_range_picker.dart';
